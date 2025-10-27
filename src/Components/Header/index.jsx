@@ -8,7 +8,7 @@ import { ContextAdd } from '../../App';
 function Header({ onAddStudent }) {
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
-  const [openModal, setOpenModal] = useState(false);
+
   const { inputValue, setInputValue, setClickedAdd } = useContext(ContextAdd);
 
   function clickedModals() {
@@ -28,7 +28,7 @@ function Header({ onAddStudent }) {
                   <a href="/">Home</a>
                 </li>
                 <li>
-                  <a href="/result">Results</a>
+                  <a href="/students">Students</a>
                 </li>
                 <li>
                   <a href="/weekly">Weekly results</a>

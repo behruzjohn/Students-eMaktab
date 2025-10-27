@@ -6,8 +6,8 @@ import Weekly from './src/Components/Weekly';
 function Router() {
   return (
     <Routes>
-      <Route path="/result" element={<Result />} />
-      <Route path="/" element={<StudentsDashboard />} />
+      <Route path="/" element={<Result />} />
+      <Route path="/students" element={<StudentsDashboard />} />
       <Route path="/weekly" element={<Weekly />} />
     </Routes>
   );

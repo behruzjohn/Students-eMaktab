@@ -11,8 +11,12 @@ function App() {
   const [inputValue, setInputValue] = useState({ firstName: '', lastName: '' });
   return (
     <>
-      <div style={{ display: load ? 'flex' : 'none' }} id="load" class="load">
-        <span class="loader"></span>
+      <div
+        style={{ display: load ? 'flex' : 'none' }}
+        id="load"
+        className="load"
+      >
+        <span className="loader"></span>
       </div>
       <ContextAdd.Provider
         value={{

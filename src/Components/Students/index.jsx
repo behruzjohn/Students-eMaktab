@@ -29,25 +29,6 @@ function StudentsDashboard() {
     fetchStudents();
   }, []);
 
-  function handleCheckboxChange(studentIndex, category, e) {
-    const student = students[studentIndex];
-    const day = new Date(student.created_at).getDate();
-    const nowDay = new Date().getDate();
-    const checked = e.target.checked;
-
-    // if (day === nowDay) {
-    //   ref.current.disabled = true;
-    //   alert('Siz bugun tanladingiz narigi dars tanlesz!');
-    // } else {
-    setSelected((prev) => ({
-      ...prev,
-      [studentIndex]: {
-        ...prev[studentIndex],
-        [category]: checked,
-      },
-    }));
-    // }
-  }
   useEffect(() => {
     console.log(selected);
   }, [selected]);
@@ -177,10 +158,7 @@ function StudentsDashboard() {
                   <tr>
                     <th>Students Id</th>
                     <th>Name</th>
-                    <th>Savol</th>
-                    <th>Mashq</th>
                     <th>Delete Students</th>
-                    <th>Confirm</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -188,24 +166,7 @@ function StudentsDashboard() {
                     <tr key={index}>
                       <td>{index}</td>
                       <td>{item.name}</td>
-                      <td>
-                        <input
-                          checked={selected[index]?.savol || false}
-                          onChange={(e) =>
-                            handleCheckboxChange(index, 'savol', e)
-                          }
-                          type="checkbox"
-                        />
-                      </td>
-                      <td>
-                        <input
-                          checked={selected[index]?.mashq || false}
-                          onChange={(e) =>
-                            handleCheckboxChange(index, 'mashq', e)
-                          }
-                          type="checkbox"
-                        />
-                      </td>
+
                       <td>
                         <button
                           style={{
@@ -221,23 +182,6 @@ function StudentsDashboard() {
                           type="submit"
                         >
                           Delete
-                        </button>
-                      </td>
-                      <td>
-                        <button
-                          ref={ref}
-                          onClick={(e) => handleAddStudent(index, e)}
-                          style={{
-                            backgroundColor: 'greenyellow',
-                            padding: '20px;',
-                            width: '80px',
-                            height: '27px',
-                            borderRadius: '5px',
-                            border: 'none',
-                          }}
-                          type="submit"
-                        >
-                          Tasdiqlash
                         </button>
                       </td>
                     </tr>

@@ -17,8 +17,7 @@ const style = {
   p: 4,
 };
 function AddModale({ open, setOpen, onConfirm }) {
-  const { clickedAdd, setClickedAdd, inputValue, setInputValue } =
-    useContext(ContextAdd);
+  const { inputValue, setInputValue } = useContext(ContextAdd);
   const handleClose = () => setOpen(false);
 
   function handleConfirm() {
