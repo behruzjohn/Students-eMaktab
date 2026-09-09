@@ -56,6 +56,7 @@ function Belgilash({ open, setOpen, clickdUser, type, getResults }) {
       } else {
         setOpen(false);
         getResults();
+        setIsCorrect(null);
       }
     } else {
       alert("You haven't choose the answer yet!");
